@@ -78,18 +78,25 @@ docker --version
 docker-compose --version
 ```
 
-### Instalación en 1 Paso
+### Instalación en 3 Pasos
 
 ```bash
 # 1. Clonar el repositorio
 git clone <tu-repositorio>
 cd ks2
 
-# 2. Levantar todos los servicios
+# 2. Configurar variables de entorno
+cp .env.example .env
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+
+# 3. Levantar todos los servicios
 docker-compose up -d
 ```
 
 **¡Eso es todo!** 🎉
+
+> ⚠️ **Importante:** El paso 2 es **obligatorio**. La aplicación no puede inicializarse sin los archivos `.env` porque necesita las variables de entorno para conectarse a la base de datos y configurar el servidor.
 
 Docker se encargará automáticamente de:
 - ✅ Descargar las imágenes necesarias
